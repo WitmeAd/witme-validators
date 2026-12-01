@@ -63,14 +63,27 @@ Se instala desde este repositorio apuntando a un **tag** (`v1.0.0`). Sin registr
 
 ```json
 "repositories": [
-  { "type": "vcs", "url": "https://github.com/WitmeAd/witme-validators" }
+  { "type": "vcs", "url": "https://github.com/WitmeAd/witme-validators.git", "no-api": true }
 ],
 "require": {
   "witme/validators": "^1.0"
 }
 ```
 
+`"no-api": true` hace que Composer clone por HTTPS con las credenciales de Git de la máquina. Sin él, al no tener token de GitHub, Composer intenta SSH y falla si no hay clave.
+
 Requisitos: Node 18+ / PHP 7.3+. En PHP, con `mbstring` (Laravel ya lo exige) los caracteres no ASCII se pasan a mayúsculas igual que en JS.
+
+### El repo es privado: acceso en servidores y CI
+
+En local funciona con tus credenciales de Git. Cada servidor o build que instale el paquete necesita permiso de **lectura** sobre este repo, con una de estas opciones:
+
+- **Token de GitHub** (fine-grained, solo lectura de contenidos de `witme-validators`), guardado como secreto del entorno:
+  - Composer: `composer config --global github-oauth.github.com "$GITHUB_TOKEN"` antes de `composer install`.
+  - npm (p.ej. en Amplify, en `preBuild`): `git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"` antes de `npm ci`.
+- **Deploy key** (clave SSH de solo lectura añadida en *Settings → Deploy keys* del repo) en el servidor que despliega.
+
+Nunca pongas el token en `package.json`, `composer.json` ni en el lockfile.
 
 ## Uso
 
