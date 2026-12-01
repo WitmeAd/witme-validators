@@ -1,0 +1,946 @@
+[
+  {
+    "fn": "validateDniEs",
+    "args": [
+      "12345678Z"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "12345678Z"
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      "12345678z"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "12345678Z"
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      " 1234 5678 Z "
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "12345678Z"
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      "X1234567L"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "X1234567L"
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      "Y1234567X"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "Y1234567X"
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      "12345678A"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "12345678A"
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      "1234567Z"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "1234567Z"
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      "12345678-Z"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "12345678-Z"
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      ""
+    ],
+    "expected": {
+      "valid": false,
+      "error": "empty",
+      "normalized": ""
+    }
+  },
+  {
+    "fn": "validateDniEs",
+    "args": [
+      null
+    ],
+    "expected": {
+      "valid": false,
+      "error": "empty",
+      "normalized": ""
+    }
+  },
+  {
+    "fn": "validateCurp",
+    "args": [
+      "GODE561231HDFRRN00"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "GODE561231HDFRRN00"
+    }
+  },
+  {
+    "fn": "validateCurp",
+    "args": [
+      "GODE561231HDFRRN01"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "GODE561231HDFRRN01"
+    }
+  },
+  {
+    "fn": "validateCurp",
+    "args": [
+      "gode561231hdfrrn00"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "GODE561231HDFRRN00"
+    }
+  },
+  {
+    "fn": "validateCurp",
+    "args": [
+      "GODE561231HDFRRN0"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "GODE561231HDFRRN0"
+    }
+  },
+  {
+    "fn": "validateCurp",
+    "args": [
+      "AAAA000000HDFAAA00"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "AAAA000000HDFAAA00"
+    }
+  },
+  {
+    "fn": "validatePesel",
+    "args": [
+      "44051401359"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "44051401359"
+    }
+  },
+  {
+    "fn": "validatePesel",
+    "args": [
+      "44051401358"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "44051401358"
+    }
+  },
+  {
+    "fn": "validatePesel",
+    "args": [
+      "4405140135"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "4405140135"
+    }
+  },
+  {
+    "fn": "validatePolishIdCard",
+    "args": [
+      "ABA300000"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "ABA300000"
+    }
+  },
+  {
+    "fn": "validatePolishIdCard",
+    "args": [
+      "ABA300001"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "ABA300001"
+    }
+  },
+  {
+    "fn": "validatePolishIdCard",
+    "args": [
+      "AB1234567"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "AB1234567"
+    }
+  },
+  {
+    "fn": "validatePlId",
+    "args": [
+      "44051401359",
+      {}
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "44051401359"
+    }
+  },
+  {
+    "fn": "validatePlId",
+    "args": [
+      "ABA300000",
+      {
+        "kind": "id_card",
+        "polishCitizen": true
+      }
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "ABA300000"
+    }
+  },
+  {
+    "fn": "validatePlId",
+    "args": [
+      "AB1234567",
+      {
+        "kind": "id_card",
+        "polishCitizen": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "AB1234567"
+    }
+  },
+  {
+    "fn": "validatePlId",
+    "args": [
+      "AB1234567",
+      {
+        "kind": "id_card",
+        "polishCitizen": false
+      }
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "AB1234567"
+    }
+  },
+  {
+    "fn": "validatePlId",
+    "args": [
+      "AB1234567",
+      {
+        "kind": "id_card"
+      }
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "AB1234567"
+    }
+  },
+  {
+    "fn": "validatePlId",
+    "args": [
+      "1234",
+      {
+        "kind": "id_card"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "error": "document_format",
+      "normalized": "1234"
+    }
+  },
+  {
+    "fn": "validatePlId",
+    "args": [
+      "ABA300001",
+      {
+        "kind": "id_card"
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "ABA300001"
+    }
+  },
+  {
+    "fn": "validateCnp",
+    "args": [
+      "1800101221144"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "1800101221144"
+    }
+  },
+  {
+    "fn": "validateCnp",
+    "args": [
+      "1800101221145"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "1800101221145"
+    }
+  },
+  {
+    "fn": "validateCnp",
+    "args": [
+      "1800230221144"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "date",
+      "normalized": "1800230221144"
+    }
+  },
+  {
+    "fn": "validateCnp",
+    "args": [
+      "0800101221144"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "0800101221144"
+    }
+  },
+  {
+    "fn": "validateCedulaCo",
+    "args": [
+      "1020304050"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "1020304050"
+    }
+  },
+  {
+    "fn": "validateCedulaCo",
+    "args": [
+      "12345"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "12345"
+    }
+  },
+  {
+    "fn": "validateCedulaCo",
+    "args": [
+      "123456789012"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "123456789012"
+    }
+  },
+  {
+    "fn": "validatePhId",
+    "args": [
+      "1234567890",
+      1
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "1234567890"
+    }
+  },
+  {
+    "fn": "validatePhId",
+    "args": [
+      "12-3456-7890",
+      1
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "1234567890"
+    }
+  },
+  {
+    "fn": "validatePhId",
+    "args": [
+      "123456789",
+      1
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "123456789"
+    }
+  },
+  {
+    "fn": "validatePhId",
+    "args": [
+      "123456789012",
+      4
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "123456789012"
+    }
+  },
+  {
+    "fn": "validatePhId",
+    "args": [
+      "a1234567890",
+      3
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "A1234567890"
+    }
+  },
+  {
+    "fn": "validatePhId",
+    "args": [
+      "AB123456",
+      6
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "AB123456"
+    }
+  },
+  {
+    "fn": "validatePhId",
+    "args": [
+      "1234567890",
+      null
+    ],
+    "expected": {
+      "valid": false,
+      "error": "missing_type",
+      "normalized": "1234567890"
+    }
+  },
+  {
+    "fn": "validatePhId",
+    "args": [
+      "1234567890",
+      9
+    ],
+    "expected": {
+      "valid": false,
+      "error": "missing_type",
+      "normalized": "1234567890"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "ES9121000418450200051332",
+      "ES"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "ES9121000418450200051332"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "es91 2100 0418 4502 0005 1332",
+      "ES"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "ES9121000418450200051332"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "ES9121000418450200051333",
+      "ES"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "ES9121000418450200051333"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "ES912100041845020005133",
+      "ES"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "length",
+      "normalized": "ES912100041845020005133"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "ES91210004184502000513XX",
+      "ES"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "ES91210004184502000513XX"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "DE89370400440532013000",
+      "ES"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "length",
+      "normalized": "DE89370400440532013000"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "PL61109010140000071219812874",
+      "PL"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "PL61109010140000071219812874"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "PL61109010140000071219812875",
+      "PL"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "PL61109010140000071219812875"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "DE89370400440532013000",
+      "DE"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "DE89370400440532013000"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "DE89370400440532013001",
+      "DE"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "DE89370400440532013001"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "IT60X0542811101000000123456",
+      "IT"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "IT60X0542811101000000123456"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "IT60X0542811101000000123457",
+      "IT"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "IT60X0542811101000000123457"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "GB82WEST12345698765432"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "GB82WEST12345698765432"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "DE89370400440532013000"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "DE89370400440532013000"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "1"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "1"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "ES12",
+      "IT"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "ES12"
+    }
+  },
+  {
+    "fn": "validateIban",
+    "args": [
+      "",
+      "ES"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "empty",
+      "normalized": ""
+    }
+  },
+  {
+    "fn": "validateClabe",
+    "args": [
+      "032180000118359719"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "032180000118359719"
+    }
+  },
+  {
+    "fn": "validateClabe",
+    "args": [
+      "032180000118359718"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "checksum",
+      "normalized": "032180000118359718"
+    }
+  },
+  {
+    "fn": "validateClabe",
+    "args": [
+      "03218000011835971"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "03218000011835971"
+    }
+  },
+  {
+    "fn": "validateAccountCo",
+    "args": [
+      "123456789"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "123456789"
+    }
+  },
+  {
+    "fn": "validateAccountCo",
+    "args": [
+      "12345678"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "length",
+      "normalized": "12345678"
+    }
+  },
+  {
+    "fn": "validateAccountCo",
+    "args": [
+      "123456789012345678901"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "length",
+      "normalized": "123456789012345678901"
+    }
+  },
+  {
+    "fn": "validateAccountCo",
+    "args": [
+      "1234ABC567"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "1234ABC567"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "12345678Z",
+      "ES"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "12345678Z"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "12345678Z",
+      "XX"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "12345678Z"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "12345678Z",
+      null
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "12345678Z"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "44051401359",
+      "PL"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "44051401359"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "AB1234567",
+      "PL",
+      {
+        "plKind": "id_card",
+        "polishCitizen": true
+      }
+    ],
+    "expected": {
+      "valid": false,
+      "error": "format",
+      "normalized": "AB1234567"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "1800101221144",
+      "RO"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "1800101221144"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "1020304050",
+      "co"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "1020304050"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "1234567890",
+      "PH",
+      {
+        "phIdType": 1
+      }
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "1234567890"
+    }
+  },
+  {
+    "fn": "validateNationalId",
+    "args": [
+      "1234567890",
+      "PH"
+    ],
+    "expected": {
+      "valid": false,
+      "error": "missing_type",
+      "normalized": "1234567890"
+    }
+  },
+  {
+    "fn": "validateAccount",
+    "args": [
+      "032180000118359719",
+      "MX"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "032180000118359719"
+    }
+  },
+  {
+    "fn": "validateAccount",
+    "args": [
+      "123456789",
+      "CO"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "123456789"
+    }
+  },
+  {
+    "fn": "validateAccount",
+    "args": [
+      "ES9121000418450200051332",
+      "ES"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "ES9121000418450200051332"
+    }
+  },
+  {
+    "fn": "validateAccount",
+    "args": [
+      "IT60X0542811101000000123456",
+      "IT"
+    ],
+    "expected": {
+      "valid": true,
+      "error": null,
+      "normalized": "IT60X0542811101000000123456"
+    }
+  }
+]

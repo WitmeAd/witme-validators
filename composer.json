@@ -1,0 +1,20 @@
+{
+    "name": "witme/validators",
+    "description": "Validadores compartidos de documentos de identidad y cuentas bancarias (DNI/NIE, CURP, PESEL, CNP, IBAN, CLABE...).",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^7.3|^8.0"
+    },
+    "suggest": {
+        "ext-mbstring": "Pasa a mayúsculas caracteres no ASCII igual que el paquete JS (Laravel ya lo exige)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Witme\\Validators\\": "php/src/"
+        }
+    },
+    "scripts": {
+        "test": "php php/tests/run.php"
+    }
+}

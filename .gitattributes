@@ -1,0 +1,4 @@
+* text=auto eol=lf
+/scripts export-ignore
+/js/tests export-ignore
+/php/tests export-ignore
